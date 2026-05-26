@@ -6,6 +6,7 @@ import { notFound } from "next/navigation"
 import StatusBadge from "@/components/StatusBadge"
 import JobActions from "@/components/JobActions"
 import WorkflowDiagram from "@/components/WorkflowDiagramWrapper"
+import WorkflowInfoModal from "@/components/WorkflowInfoModal"
 
 export default async function JobDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -125,7 +126,10 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
         {/* Right: workflow diagram (2/5) */}
         <div className="col-span-2 sticky top-6">
           <div className="bg-white border border-gray-100 rounded-2xl p-4">
-            <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">Workflow Position</h2>
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Workflow Position</h2>
+              <WorkflowInfoModal />
+            </div>
             <WorkflowDiagram currentStatus={job.status} />
           </div>
         </div>

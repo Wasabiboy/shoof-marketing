@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #F6F7F5;
+  --foreground: #1B2822;
 }
 
 @theme inline {
@@ -10,6 +10,19 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* ── Shoof brand green (teal-green from logo) ── */
+  --color-green-50:  #EFF9F6;
+  --color-green-100: #D3EEE8;
+  --color-green-200: #A7DDD1;
+  --color-green-300: #70C5B2;
+  --color-green-400: #4DB8A0;
+  --color-green-500: #36A28C;
+  --color-green-600: #2C8474;
+  --color-green-700: #22685C;
+  --color-green-800: #1A5148;
+  --color-green-900: #133C36;
+  --color-green-950: #0C2822;
 }
 
 html {
@@ -32,6 +45,47 @@ body {
 .kanban-scroll::-webkit-scrollbar-track { background: transparent; }
 .kanban-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 99px; }
 .kanban-scroll::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+/* Driver.js tour — match Shoof brand */
+.driver-popover {
+  border-radius: 16px !important;
+  padding: 20px !important;
+  box-shadow: 0 20px 60px -10px rgba(0,0,0,0.25) !important;
+  border: 1px solid #e2e8f0 !important;
+  max-width: 320px !important;
+}
+.driver-popover-title {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1B2822 !important;
+  margin-bottom: 6px !important;
+}
+.driver-popover-description {
+  font-size: 13px !important;
+  color: #475569 !important;
+  line-height: 1.6 !important;
+}
+.driver-popover-footer {
+  margin-top: 16px !important;
+}
+.driver-popover-next-btn {
+  background: #2C8474 !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  text-shadow: none !important;
+}
+.driver-popover-next-btn:hover { background: #22685C !important; }
+.driver-popover-prev-btn {
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+}
+.driver-popover-close-btn { color: #94a3b8 !important; font-size: 18px !important; }
+.driver-popover-progress-text { font-size: 11px !important; color: #94a3b8 !important; }
 
 /* Card line-clamp */
 .line-clamp-2 {

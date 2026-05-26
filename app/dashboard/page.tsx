@@ -3,6 +3,8 @@ import { db } from "@/lib/db"
 import { jobs } from "@/lib/db/schema"
 import { eq, desc } from "drizzle-orm"
 import Link from "next/link"
+import DashboardTour from "@/components/DashboardTour"
+import WorkflowInfoModal from "@/components/WorkflowInfoModal"
 
 // ─── Stat card ───────────────────────────────────────────────────────────────
 
@@ -104,6 +106,13 @@ export default async function DashboardPage({
     if (byStatus[job.status]) byStatus[job.status].push(job)
   }
 
+  // ID of the first job card for the tour
+  const firstJobId = COLUMNS.reduce<string | null>((found, col) => {
+    if (found) return found
+    const first = (byStatus[col.key] ?? [])[0]
+    return first ? first.id : null
+  }, null)
+
   const activeCount  = rows.filter(j => !["RELEASED", "DECLINED"].includes(j.status)).length
   const awaitingCount = rows.filter(j => ["SUBMITTED", "UNDER_REVIEW"].includes(j.status)).length
   const inDesignCount = rows.filter(j => j.status === "IN_DESIGN").length
@@ -125,13 +134,15 @@ export default async function DashboardPage({
           </p>
         </div>
         <div className="flex items-center gap-3">
+          <WorkflowInfoModal />
+          <DashboardTour />
           {(role === "REVIEWER" || role === "MANAGER") && (
-            <Link href="/pipeline" className="border border-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm hover:bg-gray-50 transition-colors">
+            <Link id="tour-pipeline" href="/pipeline" className="border border-gray-200 text-gray-600 px-4 py-2 rounded-xl text-sm hover:bg-gray-50 transition-colors">
               Pipeline view
             </Link>
           )}
           {role !== "DESIGNER" && (
-            <Link href="/proposals/new" className="bg-green-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
+            <Link id="tour-new-request" href="/proposals/new" className="bg-green-600 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-green-700 transition-colors">
               + New Request
             </Link>
           )}
@@ -140,7 +151,7 @@ export default async function DashboardPage({
 
       {/* Brand filters */}
       {brands.length > 1 && (
-        <div className="flex items-center gap-2 mb-4 flex-shrink-0 flex-wrap">
+        <div id="tour-brand-filter" className="flex items-center gap-2 mb-4 flex-shrink-0 flex-wrap">
           <span className="text-xs font-medium text-gray-400 uppercase tracking-wide mr-1">Brand</span>
 
           {/* All brands */}
@@ -183,7 +194,7 @@ export default async function DashboardPage({
 
       {/* Stats row */}
       {rows.length > 0 && (
-        <div className="flex gap-3 mb-5 flex-shrink-0 overflow-x-auto pb-1">
+        <div id="tour-stats" className="flex gap-3 mb-5 flex-shrink-0 overflow-x-auto pb-1">
           <StatCard label="Total jobs"      value={rows.length}   accent="" />
           <StatCard label="Active"          value={activeCount}   accent="border-l-4 border-l-green-400" />
           <StatCard label="Awaiting review" value={awaitingCount} accent="border-l-4 border-l-amber-400" />
@@ -211,7 +222,7 @@ export default async function DashboardPage({
         </div>
       ) : (
         /* Kanban board — horizontally scrollable */
-        <div className="flex gap-4 overflow-x-auto pb-4 flex-1 items-start kanban-scroll">
+        <div id="tour-kanban" className="flex gap-4 overflow-x-auto pb-4 flex-1 items-start kanban-scroll">
           {COLUMNS.map(col => {
             const colJobs = byStatus[col.key] ?? []
             return (
@@ -237,6 +248,7 @@ export default async function DashboardPage({
                     colJobs.map(job => (
                       <Link
                         key={job.id}
+                        id={job.id === firstJobId ? "tour-first-card" : undefined}
                         href={`/jobs/${job.id}`}
                         className="block bg-gray-50 hover:bg-white border border-gray-100 hover:border-gray-200 hover:shadow-sm rounded-xl p-3 transition-all group"
                       >

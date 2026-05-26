@@ -2,6 +2,7 @@
 import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -26,14 +27,16 @@ export default function LoginPage() {
       {/* Left: branded panel */}
       <div className="hidden lg:flex flex-col justify-between w-[420px] flex-shrink-0 bg-green-800 p-10 text-white">
         <div>
-          <div className="flex items-center gap-3 mb-14">
-            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
-              <span className="text-white font-bold text-lg leading-none">S</span>
-            </div>
-            <div>
-              <div className="font-semibold text-lg leading-tight">Shoof Marketing</div>
-              <div className="text-green-300 text-sm">Job Management</div>
-            </div>
+          <div className="mb-14">
+            <Image
+              src="https://shoofdirect.co.nz/media/logo/websites/3/Shoof_Master_Logo_Stone_and_Green_1.webp"
+              alt="Shoof"
+              width={120}
+              height={72}
+              className="object-contain brightness-0 invert"
+              priority
+            />
+            <div className="text-green-200 text-sm mt-3 font-medium tracking-wide uppercase">Marketing · Job Management</div>
           </div>
           <h2 className="text-3xl font-bold leading-snug mb-4">
             Marketing requests,<br />organised.
@@ -63,11 +66,15 @@ export default function LoginPage() {
         <div className="w-full max-w-sm">
 
           {/* Mobile logo */}
-          <div className="flex items-center gap-2 mb-8 lg:hidden">
-            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">S</span>
-            </div>
-            <span className="font-semibold text-gray-900">Shoof Marketing</span>
+          <div className="mb-8 lg:hidden">
+            <Image
+              src="https://shoofdirect.co.nz/media/logo/websites/3/Shoof_Master_Logo_Stone_and_Green_1.webp"
+              alt="Shoof"
+              width={90}
+              height={54}
+              className="object-contain"
+              priority
+            />
           </div>
 
           <div className="mb-8">
